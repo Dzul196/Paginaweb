@@ -113,3 +113,25 @@ button {
   .animate-float,
   .animate-shimmer::after { animation: none; }
 }
+
+/* Scroll reveal: content stays visible unless JS confirms the observer is
+   running (js-reveal is only set by useScrollReveal), so no content ever
+   disappears when JavaScript fails. */
+.js-reveal [data-reveal] {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.js-reveal [data-reveal].revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js-reveal [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

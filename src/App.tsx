@@ -28,6 +28,7 @@ import {
   X,
 } from 'lucide-react';
 import { supabase } from '@/lib/supabase';
+import { useScrollReveal } from '@/lib/useScrollReveal';
 
 type Category = {
   id: string;
@@ -126,6 +127,7 @@ const publicErrorMessage = 'No pudimos cargar esta información. Intenta de nuev
 const adminErrorMessage = 'No pudimos guardar este cambio. Revisa la información e inténtalo otra vez.';
 
 function App() {
+  useScrollReveal();
   const [products, setProducts] = useState<Product[]>([]);
   const [categories, setCategories] = useState<Category[]>([]);
   const [launches, setLaunches] = useState<Launch[]>([]);
@@ -582,7 +584,7 @@ function App() {
           </div>
         </section>
 
-        <section className="border-y border-[#152a49]/10 bg-[#fffaf1]">
+        <section data-reveal className="border-y border-[#152a49]/10 bg-[#fffaf1]">
           <div className="mx-auto grid max-w-7xl gap-6 px-5 py-8 sm:grid-cols-3 lg:px-8">
             <div className="flex items-center gap-4 border-b border-[#152a49]/10 pb-6 sm:border-b-0 sm:border-r sm:pb-0"><span className="serif text-4xl font-bold text-[#ad345c]">01</span><div><p className="text-sm font-bold">Sabor con carácter</p><p className="mt-1 text-xs text-[#152a49]/60">Cada mordida tiene su propia personalidad.</p></div></div>
             <div className="flex items-center gap-4 border-b border-[#152a49]/10 pb-6 sm:border-b-0 sm:border-r sm:pb-0 sm:pl-5"><span className="serif text-4xl font-bold text-[#d99a27]">02</span><div><p className="text-sm font-bold">Empaque que brilla</p><p className="mt-1 text-xs text-[#152a49]/60">Detalles holográficos para antojos inolvidables.</p></div></div>
@@ -590,7 +592,7 @@ function App() {
           </div>
         </section>
 
-        <section id="catalogo" className="mx-auto max-w-7xl px-5 py-20 lg:px-8 lg:py-28">
+        <section id="catalogo" data-reveal className="mx-auto max-w-7xl px-5 py-20 lg:px-8 lg:py-28">
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div>
               <p className="text-[10px] font-black uppercase tracking-[0.25em] text-[#ad345c]">La vitrina</p>
@@ -635,7 +637,7 @@ function App() {
           )}
         </section>
 
-        <section id="proximamente" className="bg-[#152a49] px-5 py-20 text-[#fffaf1] lg:px-8 lg:py-28">
+        <section id="proximamente" data-reveal className="bg-[#152a49] px-5 py-20 text-[#fffaf1] lg:px-8 lg:py-28">
           <div className="mx-auto max-w-7xl">
             <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
               <div><p className="text-[10px] font-black uppercase tracking-[0.25em] text-[#e6b7c7]">Spoiler delicioso</p><h2 className="serif mt-3 text-5xl font-bold tracking-[-0.04em] sm:text-6xl">Próximamente.</h2></div>
@@ -647,7 +649,7 @@ function App() {
           </div>
         </section>
 
-        <section className="mx-auto grid max-w-7xl gap-8 px-5 py-20 lg:grid-cols-[1fr_0.8fr] lg:px-8 lg:py-28">
+        <section data-reveal className="mx-auto grid max-w-7xl gap-8 px-5 py-20 lg:grid-cols-[1fr_0.8fr] lg:px-8 lg:py-28">
           <div className="rounded-[2rem] bg-[#dbe7ed] p-8 sm:p-12"><div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#152a49] text-[#fffaf1]"><Heart size={21} /></div><p className="mt-10 text-[10px] font-black uppercase tracking-[0.25em] text-[#557e9f]">Hecho para compartir</p><h2 className="serif mt-3 max-w-xl text-5xl font-bold tracking-[-0.04em]">El snack también puede ser parte del plan.</h2><p className="mt-5 max-w-lg text-sm leading-7 text-[#152a49]/65">Mora Bites nació para ponerle un poco más de intención a esos pequeños momentos que saben mejor cuando se disfrutan sin reglas.</p><button onClick={() => setIsOpinionOpen(true)} className="mt-8 inline-flex items-center gap-2 rounded-full bg-[#152a49] px-5 py-3 text-xs font-bold text-[#fffaf1] transition hover:bg-[#ad345c]">Dinos qué piensas <MessageCircle size={15} /></button></div>
           <div className="pattern-dots rounded-[2rem] border border-[#152a49]/10 p-8 sm:p-12"><p className="text-[10px] font-black uppercase tracking-[0.25em] text-[#ad345c]">¿Tienes una idea?</p><h2 className="serif mt-3 text-4xl font-bold">Tu sabor podría ser el próximo.</h2><p className="mt-4 text-sm leading-7 text-[#152a49]/65">Queremos escucharte: combinaciones, antojos, recomendaciones y todo eso que todavía no existe pero debería.</p><button onClick={() => setIsOpinionOpen(true)} className="mt-8 inline-flex items-center gap-2 border-b-2 border-[#152a49] pb-2 text-sm font-bold transition hover:border-[#ad345c] hover:text-[#ad345c]">Ir al buzón <ArrowRight size={15} /></button></div>
         </section>
